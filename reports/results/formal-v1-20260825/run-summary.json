@@ -1,0 +1,29 @@
+{
+  "completed_at": "2026-08-26T00:06:17.194074+00:00",
+  "data_boundary": "synthetic spectra from public GADRAS-derived BALDR seed signatures",
+  "duration_seconds": 76.13057818901143,
+  "field_deployment": false,
+  "fits_completed": 60,
+  "hardware_integration": false,
+  "max_rss_gib": 1.2009544372558594,
+  "n42_boundary": "format and replay compatibility only; not classifier validation",
+  "primary_metric": "shifted_macro_f1",
+  "protocol_version": "1.0.0",
+  "publication_ready": false,
+  "r_crosscheck_pass": false,
+  "run_id": "formal-v1-20260825",
+  "schema": "fieldgamma.run-summary.v1",
+  "scientific_result": false,
+  "selected_artifact": {
+    "format": "joblib",
+    "metadata_path": "model/metadata.json",
+    "path": "model/selected.joblib",
+    "sha256": "0f6896e503364aa4cd708fc5a4e7191502d34baa8bad2c4b54c45f370e446418"
+  },
+  "selected_budget_per_class": 25,
+  "selected_model": "random_forest",
+  "selected_seed_for_artifact": 17,
+  "smoke": false,
+  "summary_digest": "d594bd7f39084e8be0fc3099c078d9e2b803ab35fe87bd4bacf0041b1f81be6e",
+  "test_label_reads": 60
+}

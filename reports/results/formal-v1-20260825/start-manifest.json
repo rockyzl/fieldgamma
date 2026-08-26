@@ -1,0 +1,50 @@
+{
+  "command": [
+    "/home/lu2/dev/personal/projects/fieldgamma/.venv/bin/fieldgamma",
+    "run",
+    "--config",
+    "configs/protocol.yaml",
+    "--run-id",
+    "formal-v1-20260825"
+  ],
+  "created_at": "2026-08-26T00:05:01.071759+00:00",
+  "git": {
+    "commit": "a522ad02285d574d0c5ff677edff17981ecb92ce",
+    "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": ""
+  },
+  "inputs": [
+    {
+      "path": "data/raw/Mn56_DetX_Shielded.n42",
+      "sha256": "cbc3c226b7b7592f43af674047b4181504a45516574f25658a96f18d4da571d7"
+    },
+    {
+      "path": "data/raw/U-235_th_FALCON_11MIN_bg_seeds.h5",
+      "sha256": "dda639deb8376792b98e701862d7b02879138fb58dbdabaa2cf30d7399d42f33"
+    },
+    {
+      "path": "data/raw/U-235_th_FALCON_11MIN_fg_seeds.h5",
+      "sha256": "375827f39a9449c23ecc3b068ac6bd1a52fb469b1658a40a42c9a3898261cba4"
+    },
+    {
+      "path": "data/raw/U-235_th_FALCON_11MIN_ood_seeds.h5",
+      "sha256": "f8e7566bb25377c5953b22416e43bb5cdc513dee173ab5bf10ad7ceb7f7d7fd5"
+    },
+    {
+      "path": "data/raw/download-manifest.json",
+      "sha256": "4afeedffbf6ea4ef4d612c9bd38e198f71b56df92bd852f3f28769bff79f0f34"
+    }
+  ],
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "protocol": {
+    "path": "configs/protocol.yaml",
+    "sha256": "369a50f7efff7f4693f1b195191c8b81fa65a286dbc69ba617b2d745160ea383"
+  },
+  "publication_ready": false,
+  "python": "3.12.12 (main, Feb 12 2026, 00:42:14) [Clang 21.1.4 ]",
+  "run_digest": "e930f2a24cf01ebcc0cfaa3b85e4b637c661019c2f0981a78642400cb053925e",
+  "run_id": "formal-v1-20260825",
+  "schema": "fieldgamma.start-manifest.v1",
+  "scientific_result": false,
+  "smoke": false
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "fieldgamma.r-crosscheck.v1",
+  "run_id": "formal-v1-20260825",
+  "created_at": "2026-08-26 00:09:49 UTC",
+  "r_version": "R version 4.4.3 (2025-02-28)",
+  "prediction_rows": 96000,
+  "candidates_checked": 60,
+  "tolerance": 9.9999999999999998e-13,
+  "maximum_absolute_difference": 1.1102230246251565e-16,
+  "all_metric_crosschecks_pass": true,
+  "bootstrap_resamples": 500,
+  "bootstrap_boundary": "descriptive synthetic-spectrum intervals; not field uncertainty",
+  "poisson_rate_ratio": {
+    "comparison": "gross shifted-source rate / background-only rate",
+    "source_events": 1347978,
+    "source_exposure_seconds": 13590.521998205155,
+    "background_events": 196149,
+    "background_exposure_seconds": 2299.739147460537,
+    "rate_ratio": 1.1628913660930291,
+    "lower_95": 1.1573953991320403,
+    "upper_95": 1.1684182640577019,
+    "boundary": "descriptive synthetic gross-count comparison; not source activity inference"
+  },
+  "scientific_result": false,
+  "publication_ready": true
+}

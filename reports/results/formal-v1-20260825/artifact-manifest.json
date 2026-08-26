@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "path": "aggregate.csv",
+      "sha256": "ca1b47f055f6e73e792bc5671c14ccc53dbd622df83e841b7feed2220faa7acb",
+      "size_bytes": 767
+    },
+    {
+      "path": "metrics.csv",
+      "sha256": "9bad9ecffba49cf4dde84992f590dc8705bf2d9111538a4f4dd180409b8410ff",
+      "size_bytes": 25630
+    },
+    {
+      "path": "model/metadata.json",
+      "sha256": "b4ec0cf34511b47887ed52cba73d6222bad17b7d05c1e41969d97c409064b480",
+      "size_bytes": 396
+    },
+    {
+      "path": "model/selected.joblib",
+      "sha256": "0f6896e503364aa4cd708fc5a4e7191502d34baa8bad2c4b54c45f370e446418",
+      "size_bytes": 1119867
+    },
+    {
+      "path": "predictions.csv.gz",
+      "sha256": "84788c74c09c33d8c6a69665bf390f7bceb95a156e93aab01e8a9a0571d5c504",
+      "size_bytes": 6682791
+    },
+    {
+      "path": "run-summary.json",
+      "sha256": "1658dd9c308944f10d613252c504b75cdd6f6d572816838e7d9c6dec963b34d0",
+      "size_bytes": 1087
+    },
+    {
+      "path": "start-manifest.json",
+      "sha256": "798f808438a0bb00eee32aa6044bd2afd8b895a6d3c3213f519a6baa5cb3e8bd",
+      "size_bytes": 1724
+    },
+    {
+      "path": "telemetry.jsonl",
+      "sha256": "b52f4194ad0314f5f051b180860c982e5a1055d381a50074b3634e0fdb63c543",
+      "size_bytes": 32366
+    }
+  ],
+  "manifest_digest": "1ee9d1497bfd1e1e9831b4f955e992eccf03fd6752ff0680d77fca97a9b1bbb6",
+  "run_id": "formal-v1-20260825",
+  "schema": "fieldgamma.artifact-manifest.v1"
+}

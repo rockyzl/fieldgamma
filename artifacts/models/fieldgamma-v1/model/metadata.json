@@ -1,0 +1,19 @@
+{
+  "budget_per_class": 25,
+  "channels": 512,
+  "classes": [
+    "Ce145",
+    "Kr89",
+    "Mo101",
+    "Sb130m",
+    "Sb132",
+    "Sr93"
+  ],
+  "field_deployment": false,
+  "format": "joblib",
+  "model": "random_forest",
+  "seed": 17,
+  "selection_rule": "highest mean validation macro-F1 at maximum budget; validation Brier tie-break",
+  "synthetic_benchmark_only": true,
+  "threshold": 0.35
+}

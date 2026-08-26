@@ -1,0 +1,26 @@
+{
+  "pytest": {
+    "command": [
+      "/home/lu2/dev/personal/projects/fieldgamma/.venv/bin/python3",
+      "-m",
+      "pytest"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "..........                                                               [100%]\n10 passed, 1 warning in 4.81s"
+  },
+  "ruff": {
+    "command": [
+      "/home/lu2/dev/personal/projects/fieldgamma/.venv/bin/python3",
+      "-m",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "All checks passed!"
+  }
+}

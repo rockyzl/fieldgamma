@@ -1,0 +1,2 @@
+"comparison","source_events","source_exposure_seconds","background_events","background_exposure_seconds","rate_ratio","lower_95","upper_95","boundary"
+"gross shifted-source rate / background-only rate",1347978,13590.5219982052,196149,2299.73914746054,1.16289136609303,1.15739539913204,1.1684182640577,"descriptive synthetic gross-count comparison; not source activity inference"

@@ -2,6 +2,7 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
+    FIELDGAMMA_RUN_DIR=/app/artifacts/models/fieldgamma-v1 \
     PORT=8000
 
 WORKDIR /app

@@ -1,0 +1,137 @@
+---
+title: "FieldGamma: independent statistical cross-check"
+subtitle: "Limited-data radioisotope identification under a frozen synthetic shift"
+author: "Lu Zhang"
+date: last-modified
+format:
+  html:
+    toc: true
+    embed-resources: true
+    code-fold: true
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+suppressPackageStartupMessages({
+  library(ggplot2)
+  library(knitr)
+})
+run_dir <- normalizePath(Sys.getenv("FIELDGAMMA_RUN_DIR"), mustWork = TRUE)
+publication_dir <- normalizePath(Sys.getenv("FIELDGAMMA_PUBLICATION_DIR"), mustWork = TRUE)
+metrics <- read.csv(file.path(run_dir, "metrics.csv"), stringsAsFactors = FALSE)
+crosscheck <- read.csv(file.path(publication_dir, "metric-crosscheck.csv"))
+bootstrap <- read.csv(file.path(publication_dir, "bootstrap-summary.csv"))
+rate_ratio <- read.csv(file.path(publication_dir, "poisson-rate-ratio.csv"))
+maximum_budget <- max(metrics$budget_per_class)
+```
+
+## What this report checks
+
+This report independently recomputes the Python benchmark's classification and
+rejection metrics in R from the prediction-level output. It also adds
+descriptive, stratified bootstrap intervals over the generated spectra and an
+exact Poisson comparison of gross shifted-source and background-only count
+rates.
+
+The boundary matters: all benchmark spectra are **synthetic**. Public N42 data
+are used elsewhere in FieldGamma for parser and replay compatibility, not for
+classifier validation. The intervals below do not estimate uncertainty for a
+real detector, site, isotope activity, or field operation.
+
+```{r}
+data.frame(
+  candidates_checked = nrow(crosscheck),
+  prediction_rows = 96000,
+  maximum_absolute_difference = max(crosscheck$max_abs_difference),
+  all_checks_pass = all(crosscheck$pass)
+) |> kable(digits = 15)
+```
+
+## Learning curves and the shift gap
+
+```{r}
+long <- rbind(
+  data.frame(
+    model = metrics$model,
+    seed = metrics$seed,
+    budget = metrics$budget_per_class,
+    split = "Validation",
+    macro_f1 = metrics$validation_macro_f1
+  ),
+  data.frame(
+    model = metrics$model,
+    seed = metrics$seed,
+    budget = metrics$budget_per_class,
+    split = "Frozen shifted test",
+    macro_f1 = metrics$shifted_macro_f1
+  )
+)
+summaries <- aggregate(
+  macro_f1 ~ model + budget + split,
+  data = long,
+  FUN = function(values) c(mean = mean(values), sd = sd(values))
+)
+summaries <- do.call(data.frame, summaries)
+names(summaries)[4:5] <- c("mean", "sd")
+
+ggplot(summaries, aes(budget, mean, color = split, group = split)) +
+  geom_line(linewidth = 0.8) +
+  geom_point(size = 2) +
+  geom_errorbar(aes(ymin = pmax(0, mean - sd), ymax = pmin(1, mean + sd)), width = 0.8) +
+  facet_wrap(~model) +
+  scale_x_continuous(breaks = sort(unique(metrics$budget_per_class))) +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(
+    x = "Labeled synthetic spectra per isotope",
+    y = "Macro-F1 (mean ± one seed SD)",
+    color = NULL
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom")
+```
+
+High validation scores did not imply resilience. At 25 spectra per isotope,
+random forest was selected by the frozen validation rule, yet the compound
+low-count/background/drift/blur test reduced its mean shifted macro-F1 to
+`r sprintf("%.3f", mean(metrics$shifted_macro_f1[metrics$model == "random_forest" & metrics$budget_per_class == maximum_budget]))`.
+The Poisson template retained more shifted detections, but its mean background
+false-alarm rate was
+`r sprintf("%.1f%%", 100 * mean(metrics$background_false_alarm_rate[metrics$model == "poisson_template" & metrics$budget_per_class == maximum_budget]))`.
+This is the central T&E result: the acceptance threshold must jointly constrain
+misses and false alarms under the deployment-relevant shift, rather than reward
+only an in-distribution score.
+
+## Descriptive bootstrap intervals at the maximum budget
+
+```{r}
+display <- bootstrap
+display$estimate <- sprintf("%.3f", display$estimate)
+display$interval_95 <- sprintf("[%.3f, %.3f]", display$lower_95, display$upper_95)
+display[, c("model", "metric", "estimate", "interval_95")] |>
+  kable(col.names = c("Model", "Metric", "Estimate", "Synthetic-spectrum 95% interval"))
+```
+
+These intervals resample generated spectra within seed and true-isotope strata.
+They summarize this simulation population; they are not field confidence
+intervals and do not include detector, shielding, calibration, or site
+uncertainty absent from the generator.
+
+## Exact Poisson gross-count comparison
+
+```{r}
+rate_ratio[, c("comparison", "rate_ratio", "lower_95", "upper_95", "boundary")] |>
+  kable(digits = 3)
+```
+
+The rate comparison is a consistency check on count/exposure handling. It is
+not an estimate of isotope activity and is not used to select any classifier.
+
+## Reproducibility decision
+
+All `r nrow(crosscheck)` predeclared candidate rows passed the R/Python metric
+cross-check at an absolute tolerance of `r format(max(crosscheck$max_abs_difference), scientific = TRUE)`.
+The benchmark therefore clears the statistical reproducibility gate, while
+remaining explicitly **not** a scientific detector-validation result and **not**
+a field-ready decision system.

@@ -13,6 +13,9 @@ artifacts/runs/*
 !artifacts/runs/.gitkeep
 artifacts/models/*
 !artifacts/models/.gitkeep
+!artifacts/models/fieldgamma-v1/
+!artifacts/models/fieldgamma-v1/**
+artifacts/publication/*
+!artifacts/publication/.gitkeep
 notebooks/.quarto/
 notebooks/*_files/
-

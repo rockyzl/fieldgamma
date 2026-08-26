@@ -1,0 +1,77 @@
+{
+  "benchmark_result": true,
+  "claim_boundary": "Independent synthetic benchmark and replay prototype; no measured classifier validation, hardware integration, or field deployment.",
+  "created_at": "2026-08-26T00:15:00.548071+00:00",
+  "files": [
+    {
+      "path": "aggregate.csv",
+      "sha256": "ca1b47f055f6e73e792bc5671c14ccc53dbd622df83e841b7feed2220faa7acb",
+      "size_bytes": 767
+    },
+    {
+      "path": "artifact-manifest.json",
+      "sha256": "f1ce872b88411045538ecf810ff1ad76245e7aeea7f74774e8976d40c50220ca",
+      "size_bytes": 1448
+    },
+    {
+      "path": "bootstrap-summary.csv",
+      "sha256": "64682d82c03f167a4380836f18f2ce696bbc49d0ec74484c8899386a30a18957",
+      "size_bytes": 3077
+    },
+    {
+      "path": "metric-crosscheck.csv",
+      "sha256": "3d806ce7d3c4b443f85117cafedea7225fbe09876fa8478a1ecb25967ea2f536",
+      "size_bytes": 6106
+    },
+    {
+      "path": "metrics.csv",
+      "sha256": "9bad9ecffba49cf4dde84992f590dc8705bf2d9111538a4f4dd180409b8410ff",
+      "size_bytes": 25630
+    },
+    {
+      "path": "poisson-rate-ratio.csv",
+      "sha256": "d9b4ed2cbd1daf650629566b30e518935a25ed71f2589b8b2794ad0ed468a414",
+      "size_bytes": 379
+    },
+    {
+      "path": "r-crosscheck-summary.json",
+      "sha256": "d9cd8931ebb63e7ea8adea7c0eef9c785da3c5cd1594752376ddb2ec47f2abaf",
+      "size_bytes": 1013
+    },
+    {
+      "path": "run-summary.json",
+      "sha256": "1658dd9c308944f10d613252c504b75cdd6f6d572816838e7d9c6dec963b34d0",
+      "size_bytes": 1087
+    },
+    {
+      "path": "site-data.json",
+      "sha256": "41d072f35590c85bff8a05e73c0203ea1481765dea93e62961b947a35b102abc",
+      "size_bytes": 9462
+    },
+    {
+      "path": "start-manifest.json",
+      "sha256": "798f808438a0bb00eee32aa6044bd2afd8b895a6d3c3213f519a6baa5cb3e8bd",
+      "size_bytes": 1724
+    },
+    {
+      "path": "validation.json",
+      "sha256": "3d68d63f2b77a7036713cc0ac79095e080c7ad958b48d6a39c26dfb32c074e6f",
+      "size_bytes": 577
+    }
+  ],
+  "gates": {
+    "artifact_hashes_pass": true,
+    "clean_run_start": true,
+    "no_label_leakage_by_protocol": true,
+    "python_lint_pass": true,
+    "python_tests_pass": true,
+    "r_crosscheck_pass": true
+  },
+  "publication_ready": true,
+  "run_id": "formal-v1-20260825",
+  "schema": "fieldgamma.publication-manifest.v1",
+  "scientific_result": false,
+  "selected_model_sha256": "0f6896e503364aa4cd708fc5a4e7191502d34baa8bad2c4b54c45f370e446418",
+  "source_git_commit": "a522ad02285d574d0c5ff677edff17981ecb92ce",
+  "verified_run_artifacts": 8
+}

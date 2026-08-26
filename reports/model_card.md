@@ -1,6 +1,6 @@
 # FieldGamma model card
 
-Status: **pre-run protocol**
+Status: **v1 synthetic benchmark complete; not validated for operational use**
 
 ## Intended use
 
@@ -23,9 +23,24 @@ and three OOD labels are frozen in `configs/protocol.yaml`.
 
 ## Evaluation
 
-Results remain blank until the formal governed run and R cross-check complete.
-The public release will include negative results and shifted-condition losses,
-not only the strongest metric.
+The validation-only selection rule chose the random forest at 25 labeled
+synthetic spectra per isotope. Across three seeds it produced:
+
+- validation macro-F1: 0.961;
+- frozen compound-shift macro-F1: 0.015;
+- background false-alarm rate: 0.067;
+- OOD unknown-rejection rate: 0.919.
+
+The competing XGBoost model retained 0.096 shifted macro-F1 but increased the
+background false-alarm rate to 0.263. The Poisson template reached 0.118
+shifted macro-F1 but raised background false alarms to 0.870. Logistic
+regression and the small 1D CNN abstained throughout the shifted test at the
+validation-selected thresholds.
+
+R independently recomputed the metrics for all 60 candidates from 96,000
+prediction rows. The maximum Python/R absolute difference was `1.11e-16`.
+Descriptive bootstrap intervals are in the result package; they characterize
+the synthetic population only.
 
 ## Known limitations
 
@@ -34,3 +49,7 @@ tests file compatibility and replay only. A real hardware/laboratory phase
 would require controlled measured spectra, detector-specific calibration,
 documented source handling, and domain-expert safety review.
 
+The v1 shift combines lower counts, higher background, calibration drift, and
+resolution blur. It does not identify which component dominates the loss. A
+future protocol may pre-register a factorial shift-ablation study, but v1 test
+labels will not be reused to tune the released candidate set.
