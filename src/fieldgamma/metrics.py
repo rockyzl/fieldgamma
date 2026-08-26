@@ -165,25 +165,32 @@ def replay_time_to_detect(
     seed: int = 991,
 ) -> float:
     rng = np.random.default_rng(seed)
-    times: list[float] = []
-    for spectrum, live_time in zip(
-        dataset.counts[: min(120, len(dataset.counts))], dataset.live_time_seconds
-    ):
-        distribution = spectrum / max(float(spectrum.sum()), 1.0)
-        expected_rate = float(spectrum.sum()) / max(float(live_time), 1e-6)
-        cumulative = np.zeros_like(spectrum)
-        detected = float("nan")
-        for second in range(1, max_seconds + 1):
-            total = int(rng.poisson(expected_rate))
-            cumulative += rng.multinomial(total, distribution)
-            probabilities = model.predict_proba(cumulative[np.newaxis, :])
-            prediction = threshold_predictions(probabilities, model.classes_, threshold)[0]
-            if prediction != UNKNOWN_LABEL:
-                detected = float(second)
-                break
-        times.append(detected)
-    finite = np.asarray(times, dtype=np.float64)
-    finite = finite[np.isfinite(finite)]
+    sample_count = min(120, len(dataset.counts))
+    spectra = np.asarray(dataset.counts[:sample_count], dtype=np.float64)
+    live_times = np.asarray(dataset.live_time_seconds[:sample_count], dtype=np.float64)
+    totals = spectra.sum(axis=1)
+    distributions = spectra / np.maximum(totals[:, np.newaxis], 1.0)
+    expected_rates = totals / np.maximum(live_times, 1e-6)
+    cumulative = np.zeros_like(spectra)
+    detection_times = np.full(sample_count, np.nan, dtype=np.float64)
+    active = np.ones(sample_count, dtype=bool)
+
+    # Batch inference by replay second. This preserves deterministic seeded
+    # replay while avoiding thousands of single-row model calls.
+    for second in range(1, max_seconds + 1):
+        active_indices = np.flatnonzero(active)
+        if not len(active_indices):
+            break
+        for index in active_indices:
+            frame_total = int(rng.poisson(expected_rates[index]))
+            cumulative[index] += rng.multinomial(frame_total, distributions[index])
+        probabilities = model.predict_proba(cumulative[active_indices])
+        predictions = threshold_predictions(probabilities, model.classes_, threshold)
+        detected_indices = active_indices[predictions != UNKNOWN_LABEL]
+        detection_times[detected_indices] = float(second)
+        active[detected_indices] = False
+
+    finite = detection_times[np.isfinite(detection_times)]
     return float(np.median(finite)) if len(finite) else float("nan")
 
 
