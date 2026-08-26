@@ -1,0 +1,69 @@
+protocol_version: "1.0.0"
+project: fieldgamma
+scientific_question: >-
+  Compare limited-data radioisotope classifiers under an in-distribution test
+  and a fixed synthetic shift suite using public GADRAS-derived seed spectra.
+primary_metric: shifted_macro_f1
+random_seeds: [17, 29, 43]
+training_budgets_per_class: [1, 5, 10, 25]
+data:
+  baldr_commit: "886a1d97b9aeff5f1bc5374514d1f14b1ce58d53"
+  pyriid_commit: "8c365f774b1b166d232103bb071d32a2725ccda9"
+  target_channels: 512
+  isotope_limit: 6
+  isotopes: [Sb132, Kr89, Mo101, Ce145, Sr93, Sb130m]
+  ood_isotopes: [Cs134, Cs137, Mo99]
+  samples_per_class:
+    train_pool: 60
+    validation: 60
+    test_in_distribution: 100
+    test_shifted: 100
+  live_time_seconds:
+    train: [20.0, 60.0]
+    validation: [15.0, 60.0]
+    test_in_distribution: [20.0, 60.0]
+    test_shifted: [3.0, 12.0]
+  snr:
+    train: [8.0, 80.0]
+    validation: [5.0, 80.0]
+    test_in_distribution: [8.0, 80.0]
+    test_shifted: [1.0, 12.0]
+  background_cps:
+    train: 50.0
+    validation: 50.0
+    test_in_distribution: 50.0
+    test_shifted: 85.0
+  calibration_drift_fraction: 0.012
+  resolution_blur_sigma_channels: 1.25
+models:
+  - poisson_template
+  - logistic_regression
+  - random_forest
+  - xgboost
+  - cnn_1d
+selection:
+  model_metric: validation_macro_f1
+  tie_breaker: validation_brier
+  abstain_threshold_grid: [0.35, 0.45, 0.55, 0.65, 0.75]
+  target_background_false_alarm_rate: 0.05
+metrics:
+  - macro_f1
+  - probability_of_detection
+  - false_alarm_rate
+  - multiclass_brier
+  - expected_calibration_error
+  - inference_latency_ms
+  - time_to_detect_seconds
+budgets:
+  wall_clock_minutes: 10
+  max_rss_gib: 12
+  max_artifact_gib: 2
+  cnn_epochs: 12
+  cnn_patience: 3
+publication_gates:
+  python_tests_pass: true
+  r_crosscheck_pass: true
+  provenance_manifest_pass: true
+  no_label_leakage: true
+  scientific_result: false
+  publication_ready: false
